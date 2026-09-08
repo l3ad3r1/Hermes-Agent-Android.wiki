@@ -5,7 +5,7 @@ routing with a local GGUF fallback, ~50 function-calling tools, an explicit
 approval model for real phone and smart-home actions, and every secret in the
 Android Keystore.
 
-**Current release:** v0.11.3 (2026-09-03) · signed APKs on the
+**Current release:** v1.0.3 (2026-09-08) · signed APKs on the
 [Releases](https://github.com/l3ad3r1/Hermes-Agent-Android/releases) page.
 
 ## Wiki pages
@@ -14,6 +14,7 @@ Android Keystore.
 |------|----------------|
 | [Architecture](Architecture) | Layers, `agent-core` split, router → orchestrator → tool loop |
 | [Model routing](Model-Routing) | `HybridLlmRouter`, primary/specialist, on-device fallback, prompt caching |
+| [Local inference](Local-Inference) | The on-device engine: KV prefix reuse, lanes, model slots, and the invariants that keep prefill fast |
 | [Tools](Tools) | The tool catalogue and the two gating layers |
 | [Settings](Settings) | The five setting groups, permissions, Home Assistant dashboard |
 | [Security & approvals](Security-and-Approvals) | Keystore, approval model, plugin sandbox |
@@ -22,7 +23,7 @@ Android Keystore.
 
 ## Relationship to Jeeves
 
-Hermes and the private **Jeeves** super-app share one engine: the
+Hermes and the **Jeeves** super-app share one engine: the
 [`agent-core`](https://github.com/l3ad3r1/agent-core) multi-module library,
 pinned per build in `agent-core.ref`. Hermes is `com.hermes.agent`; Jeeves is
 `com.jeeves.app` with its own branding, permissions and signing, and adds the

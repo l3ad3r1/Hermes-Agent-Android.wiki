@@ -1,7 +1,7 @@
 # Known issues
 
 The authoritative list is [`docs/BUGS.md`](https://github.com/l3ad3r1/Hermes-Agent-Android/blob/main/docs/BUGS.md).
-Summary as of **v0.11.3**:
+Summary as of **v1.0.3**:
 
 ## Open bugs
 
@@ -15,7 +15,7 @@ Summary as of **v0.11.3**:
 
 | # | Title |
 |---|-------|
-| [#3](https://github.com/l3ad3r1/Hermes-Agent-Android/issues/3) | Replace SHA-256 hash embeddings with a real MiniLM model |
+| [#3](https://github.com/l3ad3r1/Hermes-Agent-Android/issues/3) | Ship the MiniLM model — the embedder is implemented and bound, but nothing downloads its ONNX files, so it silently falls back to hash vectors |
 | [#4](https://github.com/l3ad3r1/Hermes-Agent-Android/issues/4) | Persistent vector store (sqlite-vec) instead of in-memory |
 | [#5](https://github.com/l3ad3r1/Hermes-Agent-Android/issues/5) | Optional certificate pinning for fixed-provider users |
 | [#6](https://github.com/l3ad3r1/Hermes-Agent-Android/issues/6) | gRPC process isolation for plugins (JS plugins currently share the process) |
@@ -27,8 +27,13 @@ Summary as of **v0.11.3**:
 - The on-device model is a final fallback, not chosen ahead of an available cloud
   provider even for tool tasks.
 - Cloud-provider health is evaluated per request; no persistent score yet.
-- Retrieval embeddings are hash vectors and the index is in-memory (rebuilt each
-  cold start).
+- **Embeddings work, but the model is not shipped.** `MiniLmEmbeddingService`
+  (ONNX Runtime, all-MiniLM-L6-v2 int8, 384-dim) is what DI binds. It reads
+  `model.onnx` and `vocab.txt` from `AI Models/embeddings/all-MiniLM-L6-v2` on
+  shared storage, and falls back to hash vectors **silently** when they are
+  absent. Nothing downloads them, so retrieval quality depends on whether those
+  files happen to be present, with no indication either way in the UI.
+- The vector index is in-memory and is rebuilt by re-embedding each cold start.
 - Screen automation / app launching stay interactive even in trusted background
   mode.
 - Shell and Termux always require biometric or device-PIN approval.

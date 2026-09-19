@@ -63,8 +63,9 @@ them?"* Reply yes, no, or name the ones you want. It asks once per desktop, and 
 marks the desktop as done once it could actually reach it.
 
 Discovery uses `GET /api/profiles` on the gateway (names, display names, descriptions of
-the profiles it serves). **Upstream `hermes-agent` does not have this endpoint**; it is a
-small local addition to `gateway/platforms/api_server.py` on the PC. On a gateway without
+the profiles it serves). **Upstream `hermes-agent` does not have this endpoint.** It is a small patch to
+`gateway/platforms/api_server.py`, packaged with a reversible installer as
+[hermes-gateway-profiles](https://github.com/l3ad3r1/hermes-gateway-profiles): clone it, run `python apply.py`, restart the gateway. On a gateway without
 it the app falls back to probing a few common names, so a bot with any other name has to
 be added by hand with **+**.
 

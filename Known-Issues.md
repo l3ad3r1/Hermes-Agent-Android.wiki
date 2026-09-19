@@ -10,7 +10,7 @@ Summary as of **v1.0.5**:
 | K21 | [#13](https://github.com/l3ad3r1/Hermes-Agent-Android/issues/13) | A turn cancelled by `ChatViewModel` clearing (navigate away mid-turn) is lost silently — user message persists, no reply, no error. |
 | K18 | [#14](https://github.com/l3ad3r1/Hermes-Agent-Android/issues/14) | Shizuku's privileged shell is unusable on Android 16 (upstream `AbstractMethodError` on API 36). |
 | K04 | — | `RepeatedExecutionGuard` can't detect repeats by design (fingerprint includes tool output; create-style tools return fresh ids). |
-| K30 | [#18](https://github.com/l3ad3r1/Hermes-Agent-Android/issues/18) | Finding a desktop's bots needs a `GET /api/profiles` patch on the PC gateway (not upstream); without it only a few common names are probed. |
+| K30 | [#18](https://github.com/l3ad3r1/Hermes-Agent-Android/issues/18) | Finding a desktop's bots needs a `GET /api/profiles` patch on the PC gateway (not upstream; install [hermes-gateway-profiles](https://github.com/l3ad3r1/hermes-gateway-profiles)); without it only a few common names are probed. |
 | K31 | [#18](https://github.com/l3ad3r1/Hermes-Agent-Android/issues/18) | A bare "delete Scribe" (no "bot") is not a phone bot command, so it goes to the PC's Chief. |
 | K32 | [#18](https://github.com/l3ad3r1/Hermes-Agent-Android/issues/18) | The Chief's name is not synced between phone and PC. |
 | K33 | [#18](https://github.com/l3ad3r1/Hermes-Agent-Android/issues/18) | The Allow/Deny dialog for direct create/remove is unit-tested only. |

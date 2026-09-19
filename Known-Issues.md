@@ -1,7 +1,7 @@
 # Known issues
 
 The authoritative list is [`docs/BUGS.md`](https://github.com/l3ad3r1/Hermes-Agent-Android/blob/main/docs/BUGS.md).
-Summary as of **v1.0.3**:
+Summary as of **v1.0.5**:
 
 ## Open bugs
 
@@ -10,6 +10,12 @@ Summary as of **v1.0.3**:
 | K21 | [#13](https://github.com/l3ad3r1/Hermes-Agent-Android/issues/13) | A turn cancelled by `ChatViewModel` clearing (navigate away mid-turn) is lost silently — user message persists, no reply, no error. |
 | K18 | [#14](https://github.com/l3ad3r1/Hermes-Agent-Android/issues/14) | Shizuku's privileged shell is unusable on Android 16 (upstream `AbstractMethodError` on API 36). |
 | K04 | — | `RepeatedExecutionGuard` can't detect repeats by design (fingerprint includes tool output; create-style tools return fresh ids). |
+| K30 | 1.0.5 follow-ups | Finding a desktop's bots needs a `GET /api/profiles` patch on the PC gateway (not upstream); without it only a few common names are probed. |
+| K31 | 1.0.5 follow-ups | A bare "delete Scribe" (no "bot") is not a phone bot command, so it goes to the PC's Chief. |
+| K32 | 1.0.5 follow-ups | The Chief's name is not synced between phone and PC. |
+| K33 | 1.0.5 follow-ups | The Allow/Deny dialog for direct create/remove is unit-tested only. |
+| K34 | 1.0.5 follow-ups | The Chief's charter names tools (Drive, calendar, mail, Vercel) a desktop may not have set up. |
+| K35 | 1.0.5 follow-ups | Bot chat threads can be opened and started but not deleted. |
 
 ## Enhancement gaps (open issues)
 
@@ -37,6 +43,18 @@ Summary as of **v1.0.3**:
 - Screen automation / app launching stay interactive even in trusted background
   mode.
 - Shell and Termux always require biometric or device-PIN approval.
+
+## Fixed in 1.0.5
+
+The Chief inventing bots and tools (routing, poisoned history, unreliable 1B tool use →
+the app now lists, creates and removes phone bots itself); **Bots crashing on open** after
+the threads change (init-order); Bots chat vanishing when switching bots; **Test
+connection** reporting *Connected* for an unsaved URL; Bots' "Open Connections" going to the
+wrong screen; **Test connection** cut off beside Reveal (now an eye icon in the field);
+buttons sharing a row breaking their labels a letter at a time (Reddit approvals, Settings);
+a 1B model's tool call missing closing braces being dropped; the embedded Tailscale node not
+restarting with the app. Details in
+[`docs/BUGS.md`](https://github.com/l3ad3r1/Hermes-Agent-Android/blob/main/docs/BUGS.md).
 
 ## Fixed in 0.11.x
 

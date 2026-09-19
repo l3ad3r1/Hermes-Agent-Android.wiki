@@ -11,6 +11,16 @@ row a `NavItem`.
 | **Activity & diagnostics** | Usage & cost · What Hermes did · A/B experiment · Logs |
 | **Device & security** | App control (Accessibility) · Advanced · About, permissions & security |
 
+## Reading the screens
+
+- **Explanations are behind an "i".** A setting's title has a small info icon beside it;
+  tapping it shows the explanation and tapping again hides it. Every screen starts with
+  them hidden. (`DescribedTitle` for a setting, `InfoNote` for a standalone note.)
+- **Secret fields have an eye** at the end of the text box (bearer token, Home Assistant
+  token, gateway API key) instead of a separate Reveal button.
+- **Buttons that share a row use tight padding** and one-line labels
+  (`SettingsButtonPadding`, `ButtonLabel`), so labels are not squeezed into breaking.
+
 ## About, permissions & security
 
 - **App permissions** — one live toggle per permission. The grant state is read
